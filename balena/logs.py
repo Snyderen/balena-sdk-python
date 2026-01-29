@@ -58,7 +58,8 @@ class StreamingParser(Protocol):
                 self.callback(obj)
 
     def connectionLost(self, reason):
-        pass
+        if self.error:
+            self.error(reason)
 
 
 def cbRequest(response, callback, error):
