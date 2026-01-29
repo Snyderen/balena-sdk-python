@@ -149,6 +149,16 @@ class Logs:
         uuid = self.__device.get(uuid_or_id, {"$select": "uuid"})["uuid"]
         self.__subscriptions[uuid].append(self.__subscription_handler.add(uuid, callback, error, count))
 
+    def is_subscribed(self, uuid_or_id: Union[str, int]) -> bool:
+        """
+        Check if subscribed to device logs for a specific device.
+
+        Args:
+            uuid_or_id (Union[str, int]): device uuid (string) or id (int)
+        """
+        uuid = self.__device.get(uuid_or_id, {"$select": "uuid"})["uuid"]
+        return uuid in self.__subscriptions
+
     def history(self, uuid_or_id: Union[str, int], count: Optional[Union[int, Literal["all"]]] = None) -> List[Log]:
         """
         Get device logs history.
